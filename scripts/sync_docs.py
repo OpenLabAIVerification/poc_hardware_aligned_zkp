@@ -248,12 +248,12 @@ Because a token's forward pass reads the keys and values of every earlier token 
 
 ## Scope and limits
 
-- **Prefill and decode scope:** prefill covers batch 1, one sequence, optionally continuing an earlier request's KV cache (`context_len`, a multiple of 16; honest prover only). Generated tokens and padded batches use the [decode protocol]({BASE}/protocol/decode/#the-decode-protocol), which is greedy only with no temperature, top-p, random sampler, or end-of-sequence stopping.
-- **Hardware and kernel domain:** H100 only. Prefill requires `seq_len >= 385` because shorter sequences select FlashAttention-2 kernels the emulator does not model, and cuBLAS must not pick a split-K kernel (decode models split-K). The replay verifies the kernels that ran.
-- **RoPE tolerance:** RoPE cos/sin tables are produced on the GPU and checked against the verifier's own; at about 1e-4 of entries either BF16 neighbour is accepted ([Elements and sampling]({BASE}/protocol/elements-and-sampling/#sampling)).
-- **Layer-0 spot checks:** off by default (`layer0_checks: 0`) in both protocols; each check proves 3,082 elements in 65 proofs (about 3.5 minutes on 96 cores) and requires key and value rows in round one. Layer-0 checks catch embedding replacements but do not close post-layer-0 residual swaps outside sampled positions.
-- **Decode streaming:** in decode's round one as built here, a sequence's root exists only once `generate` returns, and keys and values are read from HuggingFace's final cache rather than at each step. The cache preserves each row as written, and emulated attention from those rows matches the GPU output at every challenged head row.
-- **FlashAttention interiors:** interior values come from the emulator and are validated through the bit-exact match with the GPU output.
+- Prefill covers batch 1, one sequence, optionally continuing an earlier request's KV cache (`context_len`, a multiple of 16; honest prover only). Generated tokens and padded batches use the [decode protocol]({BASE}/protocol/decode/#the-decode-protocol), which is greedy only with no temperature, top-p, random sampler, or end-of-sequence stopping.
+- H100 only. Prefill requires `seq_len >= 385` because shorter sequences select FlashAttention-2 kernels the emulator does not model, and cuBLAS must not pick a split-K kernel (decode models split-K). The replay verifies the kernels that ran.
+- RoPE cos/sin tables are produced on the GPU and checked against the verifier's own; at about 1e-4 of entries either BF16 neighbour is accepted ([Elements and sampling]({BASE}/protocol/elements-and-sampling/#sampling)).
+- Layer-0 spot checks are off by default (`layer0_checks: 0`) in both protocols; each check proves 3,082 elements in 65 proofs (about 3.5 minutes on 96 cores) and requires key and value rows in round one. Layer-0 checks catch embedding replacements but do not close post-layer-0 residual swaps outside sampled positions.
+- In decode's round one as built here, a sequence's root exists only once `generate` returns, and keys and values are read from HuggingFace's final cache rather than at each step. The cache preserves each row as written, and emulated attention from those rows matches the GPU output at every challenged head row.
+- FlashAttention interior values come from the emulator and are validated through the bit-exact match with the GPU output.
 
 ## Executable walkthroughs
 
@@ -319,11 +319,11 @@ pip install -r requirements.txt
 python scripts/make_h100_tables.py
 ```
 
-1. **Hardware tables:** `scripts/make_h100_tables.py` measures MUFU.RSQ, RCP, EX2, and SiLU on the H100 (4.3 GB, about 2 minutes) and checks every file against [`data/h100_tables.sha256`]({REPO_URL}/blob/main/data/h100_tables.sha256). Tables measured on H100 SXM and H100 NVL are identical.
-2. **FlashAttention 2.8.3:** built from source (`v2.8.3`, nvcc 13.4.92, forward kernels only). Install into the environment or point `POC_FA2_PATH` at the build directory.
-3. **Models:** download `Qwen/Qwen3-4B` (and `Qwen/Qwen3-32B` for 32B runs) into `HF_HOME`.
-4. **GPU BLAKE3 kernel:** compiled on first use by `nvcc` and `ninja` into `build/b3gpu/`. Validate memory, race, barrier, and initialisation invariants under `compute-sanitizer` with `./scripts/bringup_b3gpu.sh`.
-5. **Machine settings:** set paths and optional Slurm settings via environment variables or a gitignored `local.env` file at the repository root (see [`poc/config.py`]({REPO_URL}/blob/main/poc/config.py)).
+1. Hardware tables (`scripts/make_h100_tables.py`): measures MUFU.RSQ, RCP, EX2, and SiLU on the H100 (4.3 GB, about 2 minutes) and checks every file against [`data/h100_tables.sha256`]({REPO_URL}/blob/main/data/h100_tables.sha256). Tables measured on H100 SXM and H100 NVL are identical.
+2. FlashAttention 2.8.3: built from source (`v2.8.3`, nvcc 13.4.92, forward kernels only). Install into the environment or point `POC_FA2_PATH` at the build directory.
+3. Models: download `Qwen/Qwen3-4B` (and `Qwen/Qwen3-32B` for 32B runs) into `HF_HOME`.
+4. GPU BLAKE3 kernel: compiled on first use by `nvcc` and `ninja` into `build/b3gpu/`. Validate memory, race, barrier, and initialisation invariants under `compute-sanitizer` with `./scripts/bringup_b3gpu.sh`.
+5. Machine settings: set paths and optional Slurm settings via environment variables or a gitignored `local.env` file at the repository root (see [`poc/config.py`]({REPO_URL}/blob/main/poc/config.py)).
 
 ## Running phases
 

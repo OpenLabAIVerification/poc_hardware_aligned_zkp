@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "lint": "biome check"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.34.0",
@@ -15,5 +16,8 @@
     "@fontsource-variable/public-sans": "^5.2.5",
     "astro": "^5.7.0",
     "sharp": "^0.34.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0"
   }
 }
