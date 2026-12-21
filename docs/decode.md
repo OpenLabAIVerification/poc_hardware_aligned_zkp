@@ -112,12 +112,12 @@ Measured at batch 4, with prompts of 520, 962, 1,379 and 1,851 tokens and 24 new
   | 64 | 126,500 | 24 | 9.30 s | 0.13% | 1.35% | 19.5 GB | 15.6 ms |
   | 64 | 126,500 | 256 | 37.6 s | 0.24% | 0.74% | 21.8 GB | 22.2 ms |
 
-  The hash kernels take 0.06–0.18% of generate. The rest is CPU work on each step: the hooks, including the argmax
+  The hash kernels take 0.06 to 0.18% of generate. The rest is CPU work on each step: the hooks, including the argmax
   check that serving runs on every token. It is sensitive to load: with a proving job on the same CPU socket, the
   second row measured +1.7% (13 December). The earlier column was timed with CUDA events inside the timed rounds,
   which add about 0.2 percentage points. Every sequence's root was the same in every round. (Prefill's round one:
   [Round one's cost per request](results.md#round-ones-cost-per-request).)
-- **Commit2 time:** each challenged column's round two takes 2–34 s on 96 cores (the split-KV column is the slow
+- **Commit2 time:** each challenged column's round two takes 2 to 34 s on 96 cores (the split-KV column is the slow
   one).
 
 The runs above used the plaintext reference proofs. `decode.ipynb` runs the same batch with zero-knowledge proofs

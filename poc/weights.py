@@ -11,7 +11,7 @@ import time
 import numpy as np
 
 from . import b3commit as BC
-from .slices import Dims, w_groups, w_param_name
+from .slices import Dims, w_param_name
 
 
 def model_dims(model_name):

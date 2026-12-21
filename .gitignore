@@ -27,6 +27,19 @@ __pycache__/
 *.nbc
 .ipynb_checkpoints/
 .pytest_cache/
+.venv/
+.mypy_cache/
+.ruff_cache/
+
+# Documentation site build outputs and generated content (canonical sources live in docs/ and research/)
+/website/node_modules/
+/website/dist/
+/website/.astro/
+/website/src/content/docs/
+/website/public/assets/
+/website/public/llms.txt
+/website/public/llms-full.txt
+/website/public/raw/
 
 # test-vector package (scripts/export_vectors.py), extracted into build/
 zk_poc_vectors_*.tar.gz

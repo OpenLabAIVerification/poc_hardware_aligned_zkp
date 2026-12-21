@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">Two-round sampled replay protocol with Plonky3 STARK proofs</title>
+  <desc id="desc">Schematic of the six-step protocol: weight commitment W on CPU, round-one GPU keyed BLAKE3 commitment R1 and client token commitment T, verifier token challenge, GPU replay and emulated FlashAttention interior commitment R2, verifier element sampling and optional layer-0 spot checks, and CPU Plonky3 STARK proving and verification.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .panel { fill: #151b23; stroke: #2b3441; stroke-width: 1.25; rx: 8; }
+      .panel-accent { fill: #131c33; stroke: #5b7bff; stroke-width: 1.5; rx: 8; }
+      .panel-verify { fill: #0f241d; stroke: #2fbf84; stroke-width: 1.5; rx: 8; }
+      .lane-label { font: 600 11px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: 0.08em; fill: #8b9bb4; text-transform: uppercase; }
+      .h-title { font: 700 14px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f1f5f9; }
+      .h-step { font: 700 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #7c9aff; }
+      .h-step-v { font: 700 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #4ade9e; }
+      .body { font: 400 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #b8c4d6; }
+      .mono { font: 600 11.5px/1.35 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #e2e8f0; }
+      .chip { fill: #1e2633; stroke: #374357; stroke-width: 1; rx: 4; }
+      .chip-blue { fill: #1b284d; stroke: #4b68d4; stroke-width: 1; rx: 4; }
+      .chip-text { font: 600 10.5px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #d7e0ee; }
+      .chip-text-blue { font: 600 10.5px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #9eb5ff; }
+      .edge { stroke: #7d8da6; stroke-width: 1.5; fill: none; }
+      .edge-blue { stroke: #6f8eff; stroke-width: 1.6; fill: none; }
+      .edge-green { stroke: #3ad193; stroke-width: 1.6; fill: none; }
+      .edge-dash { stroke: #7d8da6; stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+      .lane-rule { stroke: #242e3d; stroke-width: 1; }
+      .caption { font: 400 11px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b9bb4; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7d8da6"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6f8eff"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3ad193"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="430" rx="10"/>
+
+  <!-- Swimlane labels & dividers -->
+  <text class="lane-label" x="28" y="34">Prover (H100 GPU + CPU)</text>
+  <line class="lane-rule" x1="28" y1="226" x2="1092" y2="226"/>
+  <text class="lane-label" x="28" y="250">Verifier + Client (CPU)</text>
+
+  <!-- Step 0: Weights W -->
+  <rect class="panel" x="28" y="50" width="188" height="152"/>
+  <text class="h-step" x="42" y="72">0 · SETUP (ONCE / MODEL)</text>
+  <text class="h-title" x="42" y="92">Commit weights</text>
+  <text class="body" x="42" y="112">3-level keyed BLAKE3</text>
+  <text class="body" x="42" y="129">over every weight row</text>
+  <text class="body" x="42" y="146">and tensor (398 tensors).</text>
+  <rect class="chip" x="42" y="162" width="160" height="24"/>
+  <text class="chip-text" x="52" y="178">Public root: W, W_key</text>
+
+  <!-- Step 1: Serving R1 + T -->
+  <rect class="panel-accent" x="248" y="50" width="244" height="152"/>
+  <text class="h-step" x="262" y="72">1 · ROUND ONE (H100 GPU)</text>
+  <text class="h-title" x="262" y="92">Serve + hash in place</text>
+  <text class="body" x="262" y="112">Prefill or decode. GPU kernel</text>
+  <text class="body" x="262" y="129">hashes token ids, final hidden</text>
+  <text class="body" x="262" y="146">states, and every layer's K, V.</text>
+  <rect class="chip-blue" x="262" y="162" width="102" height="24"/>
+  <text class="chip-text-blue" x="272" y="178">R1 (GPU root)</text>
+  <rect class="chip" x="372" y="162" width="106" height="24"/>
+  <text class="chip-text" x="382" y="178">T (client key)</text>
+
+  <!-- Step 3: Replay & R2 -->
+  <rect class="panel" x="524" y="50" width="268" height="152"/>
+  <text class="h-step" x="538" y="72">3 · ROUND TWO (GPU + CPU)</text>
+  <text class="h-title" x="538" y="92">Replay + emulate FA2</text>
+  <text class="body" x="538" y="112">Rerun forward on H100, rebuild</text>
+  <text class="body" x="538" y="129">R1 tree on CPU (must match).</text>
+  <text class="body" x="538" y="146">Emulate FA2 interiors per token.</text>
+  <rect class="chip" x="538" y="162" width="240" height="24"/>
+  <text class="chip-text" x="548" y="178">R2 per token (5,186 tensors)</text>
+
+  <!-- Step 5: STARK Proving -->
+  <rect class="panel-accent" x="824" y="50" width="268" height="152"/>
+  <text class="h-step" x="838" y="72">5 · PROVE (CPU · PLONKY3)</text>
+  <text class="h-title" x="838" y="92">Bundled STARK proofs</text>
+  <text class="body" x="838" y="112">Prove sampled elements, layer-0</text>
+  <text class="body" x="838" y="129">spot checks, and R1 = T token</text>
+  <text class="body" x="838" y="146">binding. Masked LogUp terminals.</text>
+  <rect class="chip-blue" x="838" y="162" width="240" height="24"/>
+  <text class="chip-text-blue" x="848" y="178">128-bit FRI · BLAKE3 openings</text>
+
+  <!-- Step 1b: Client check of T -->
+  <rect class="panel" x="28" y="266" width="266" height="122"/>
+  <text class="h-step-v" x="42" y="288">CLIENT CHECK (CPU)</text>
+  <text class="h-title" x="42" y="308">Verify token commitment T</text>
+  <text class="body" x="42" y="328">Client recomputes T from its own</text>
+  <text class="body" x="42" y="345">prompt + output tokens and private key.</text>
+  <text class="mono" x="42" y="370">poc client  (verifier never sees key)</text>
+
+  <!-- Step 2: Challenge 1 -->
+  <rect class="panel" x="326" y="266" width="222" height="122"/>
+  <text class="h-step-v" x="340" y="288">2 · CHALLENGE 1 (128-BIT)</text>
+  <text class="h-title" x="340" y="308">Sample token columns</text>
+  <text class="body" x="340" y="328">Draw positions uniformly from</text>
+  <text class="body" x="340" y="345">fresh verifier randomness after</text>
+  <text class="body" x="340" y="362">R1 is published.</text>
+
+  <!-- Step 4: Challenge 2 -->
+  <rect class="panel" x="580" y="266" width="222" height="122"/>
+  <text class="h-step-v" x="594" y="288">4 · CHALLENGE 2 (128-BIT)</text>
+  <text class="h-title" x="594" y="308">Sample elements</text>
+  <text class="body" x="594" y="328">Sample ops by work / output bits</text>
+  <text class="body" x="594" y="345">within challenged tokens, plus</text>
+  <text class="body" x="594" y="362">optional layer-0 spot checks.</text>
+
+  <!-- Step 6: Verify -->
+  <rect class="panel-verify" x="834" y="266" width="258" height="122"/>
+  <text class="h-step-v" x="848" y="288">6 · VERIFY (CPU · PUBLIC ONLY)</text>
+  <text class="h-title" x="848" y="308">Check proofs + RoPE</text>
+  <text class="body" x="848" y="328">Verify every STARK against public</text>
+  <text class="body" x="848" y="345">roots W, R1, R2, T and verifier's</text>
+  <text class="body" x="848" y="362">own RoPE tables. Emit verdict.</text>
+
+  <!-- Arrows -->
+  <path class="edge" d="M 216 126 L 246 126" marker-end="url(#arr)"/>
+  <!-- R1 -> Challenge 1 -->
+  <path class="edge-blue" d="M 390 202 L 390 264" marker-end="url(#arr-blue)"/>
+  <!-- T -> Client check -->
+  <path class="edge-dash" d="M 310 202 L 310 248 L 220 248 L 220 264" marker-end="url(#arr)"/>
+  <!-- Challenge 1 -> Replay -->
+  <path class="edge-green" d="M 548 310 L 564 310 L 564 204" marker-end="url(#arr-green)"/>
+  <!-- R2 -> Challenge 2 -->
+  <path class="edge-blue" d="M 690 202 L 690 264" marker-end="url(#arr-blue)"/>
+  <!-- Challenge 2 -> Prove -->
+  <path class="edge-green" d="M 802 310 L 814 310 L 814 126 L 822 126" marker-end="url(#arr-green)"/>
+  <!-- Prove -> Verify -->
+  <path class="edge-blue" d="M 960 202 L 960 264" marker-end="url(#arr-blue)"/>
+
+  <!-- Footer legend -->
+  <text class="caption" x="28" y="413">All commitments use standard keyed BLAKE3. Every element relation matches NVIDIA H100 BF16 / FP32 rounding bit for bit via hardware-aligned emulation.</text>
+</svg>

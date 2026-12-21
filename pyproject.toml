@@ -1,0 +1,61 @@
+[project]
+name = "poc-hardware-aligned-zkp"
+version = "0.1.0"
+description = "Sampled replay of GPU transformer inference, with Plonky3 STARK proofs of its elements"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.2,<3",
+    "numba>=0.61",
+    "safetensors>=0.5",
+    "huggingface-hub>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+    "mypy>=1.15",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-q"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+ignore = [
+    "E401", # compact multi-imports used across poc/
+    "E501", # research tables and inline math comments exceed 120 chars
+    "E701", # compact single-line guards used across poc/
+    "E702", # compact BLAKE3 quarter-round lines in poc/blake3.py
+    "E731", # short local lambdas used across poc/ and tests/
+    "E741", # mathematical index 'l' for transformer layer across poc/ and tests/
+    "B002", # intentional unary minus in mathematical expressions
+    "B007", # unused loop variables in unpacking across poc/
+    "B023", # loop-captured lambdas inside synchronous assertions
+    "B905", # zip() without strict= in existing research modules
+    "UP031", # percent formatting in existing log output
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]
+"poc/cli.py" = ["E402"]
+"poc/decode_protocol.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["poc/config.py", "poc/sampling.py", "poc/bf16.py"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+# Research protocol modules under poc/ and research/ are largely untyped;
+# core pure-Python CPU modules above are checked in CI.

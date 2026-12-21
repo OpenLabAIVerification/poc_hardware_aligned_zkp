@@ -1,0 +1,8 @@
+# Default reviewers for the repository.
+* @NaciCankaya @paberr
+
+# Core cryptographic verifier, circuits, and protocol paths.
+/zk/ @NaciCankaya @paberr
+/poc/ @NaciCankaya @paberr
+/docs/ @NaciCankaya @paberr
+/.github/ @NaciCankaya @paberr

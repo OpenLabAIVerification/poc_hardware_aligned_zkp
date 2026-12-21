@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security or soundness vulnerability
+    url: https://github.com/OpenLabAIVerification/poc_hardware_aligned_zkp/security/advisories/new
+    about: Report verifier soundness bugs, under-constrained circuits, or commitment bypasses privately instead of opening a public issue.

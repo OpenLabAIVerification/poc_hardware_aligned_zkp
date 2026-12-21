@@ -57,13 +57,13 @@ compression than on 64, from contention. The Qwen3-4B runs sampled with phi = 0.
 work), so their thresholds differ; the Qwen3-32B runs sampled by threshold and confidence.
 
 - **The extrapolation holds**: fitted on Qwen3-4B only, the model predicted Qwen3-32B's compressions
-  within 0.6–3.0% at thresholds 0.1% and 0.01%. At 1% it is 9% high: with ~230 samples most batches
+  within 0.6 to 3.0% at thresholds 0.1% and 0.01%. At 1% it is 9% high: with ~230 samples most batches
   hold one element, and the fitted fixed cost per batch is too large there.
 - **K**: 0.0156 CPU-s per compression (7.8 ms of one core), pooled over the context-500 runs on 64
-  CPUs; 0.0120–0.0169 across models, contexts and node load (repeat runs vary by about ±15%).
+  CPUs; 0.0120 to 0.0169 across models, contexts and node load (repeat runs vary by about ±15%).
 - **Context**: at a fixed threshold the cost per token falls slightly with context: more of the
-  sampled work is attention, whose elements are cheap to prove (about 30–380 compressions against
-  110–870 for a matrix-multiply row).
+  sampled work is attention, whose elements are cheap to prove (about 30 to 380 compressions against
+  110 to 870 for a matrix-multiply row).
 - **Model size**: Qwen3-32B does 7.8× the work per token of Qwen3-4B but costs about 2.3× as much to
   prove at the same threshold (0.041 against 0.018 CPU-hours at 0.1%, 90%, context 500, model): the
   number of samples a threshold needs does not depend on the model, only each sample's cost does.

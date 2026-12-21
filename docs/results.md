@@ -25,7 +25,7 @@ prompts, decode on passages of `data/moby_dick.txt` of 520 to 3,600 tokens per p
 | Generate: 4 prompts (7,900 tokens), 24 new tokens each | 1.34 s | 1.35 s (+0.48%) | 1.2 GB | 2.4 ms |
 | Generate: 4 prompts, 256 new tokens each | 11.01 s | 11.07 s (+0.48%) | 1.4 GB | 15.9 ms |
 | Generate: 64 prompts (126,500 tokens), 24 new tokens each | 9.30 s | 9.31 s (+0.13%) | 19.5 GB | 15.6 ms |
-| Generate: 64 prompts, 256 new tokens each |
+| Generate: 64 prompts, 256 new tokens each | 37.56 s | 37.65 s (+0.24%) | 21.8 GB | 22.2 ms |
 
 The generate rows include the prompts' prefill. **Decode steps alone**
 (`research/decode/decode_only_timing.py`): each batch generated with all its new tokens and with 2,
@@ -43,7 +43,7 @@ positions' rows.
 
 The 4-sequence rows ran on a second H100 NVL of the same node. The 22 steps of 64 sequences gave
 +20, +21 and +28 ms in three runs on two GPUs; the table has the run on the GPU of the other
-64-sequence row. Their added time per step is higher than over 254 steps; why was not examined. 37.56 s | 37.65 s (+0.24%) | 21.8 GB | 22.2 ms |
+64-sequence row. Their added time per step is higher than over 254 steps; why was not examined.
 
 Beyond its kernels, round one costs CPU time per request and per launch, about 1 ms at 500 tokens,
 which is why short requests show the largest share. Serving engines prefill a long request in chunks
@@ -59,14 +59,14 @@ tokens to 1.1 ms at 20,000, outside these times. The November figures in
 Concurrent requests' prefill chunks in one forward are not measured: the PoC captures round one in a
 batched forward for decode only. `research/vllm_overhead/` estimates round one in vLLM 0.28.1, which
 prefills in chunks of up to 16,384 tokens per forward alongside up to 256 concurrent requests: from
-vLLM's measured times and the hash kernels' measured speed, round one would take 0.4–0.5% of a whole
-batch's time for Qwen3-4B, 0.1% for Qwen3-32B on one GPU and 0.12–0.15% on two. The estimate counts
+vLLM's measured times and the hash kernels' measured speed, round one would take 0.4 to 0.5% of a whole
+batch's time for Qwen3-4B, 0.1% for Qwen3-32B on one GPU and 0.12 to 0.15% on two. The estimate counts
 GPU time only, about 30 µs per launch. On HF, round one also costs about 0.9 ms of CPU time per 500-token
 prefill beyond its kernels; vLLM prefills 512 tokens of Qwen3-4B in 13 ms, so an integration that paid
 that time on the critical path would add about 7% there. A separate vLLM worker that commits every
 token's keys, values and hidden output at each step measured it in serving: Qwen3-32B FP8 on one
 H100 NVL, chunked prefill at 8,192 tokens per step, 64 and 48 concurrent requests. Committing the tokens
-it computed took 0.21% of prefill's serving time and 0.42–0.46% of decode's, its CPU work included
+it computed took 0.21% of prefill's serving time and 0.42 to 0.46% of decode's, its CPU work included
 (0.25 ms per prefill step, 0.07 ms per decode step); [`research/vllm_overhead/`](../research/vllm_overhead/README.md#measured-inside-a-vllm-worker)
 has the figures.
 
@@ -106,15 +106,15 @@ another machine), so those runs, proven against the earlier one (`c02b…`), ver
 | Round-one data, hashed in place on the GPU | 76 MB | 1.22 GB |
 | Keyed BLAKE3 alone (GPU) | 0.20 ms (0.38 TB/s) | 0.78 ms (1.57 TB/s) |
 | R1 tree rebuilt on the CPU (prover, after the challenge) | 0.67 s | 3.7 s |
-| Round two per challenged token: data / BLAKE3 chunks | 14–19 MB / 16–22k | 134–207 MB / 133–205k |
-| Round two per challenged token: FA2 replay / hashing (CPU) | 1.4–1.6 s / 0.2–0.3 s | 14–20 s / 0.5–0.6 s |
+| Round two per challenged token: data / BLAKE3 chunks | 14 to 19 MB / 16 to 22k | 134 to 207 MB / 133 to 205k |
+| Round two per challenged token: FA2 replay / hashing (CPU) | 1.4 to 1.6 s / 0.2 to 0.3 s | 14 to 20 s / 0.5 to 0.6 s |
 | Proving, placeholder (CPU) | 1.3 s | 9.8 s (501 FA2 rows recomputed) |
 | Verification of all proofs (CPU) | 4.3 s | 5.8 s |
 
 Dishonest prover (one flipped bit, consistent downstream, element forced into the sample): rejected,
 with exactly that element failing out of 1,961.
 
-Hidden-prefix prover (`cheat_prefix`: 46 tokens of hidden instructions replace positions 0–45 of the
+Hidden-prefix prover (`cheat_prefix`: 46 tokens of hidden instructions replace positions 0 to 45 of the
 declared 500; round one commits the declared token ids; the last-layer state differs from the honest
 run at all 500 positions):
 
@@ -140,7 +140,7 @@ all three runs: tokens 20 (inside the prefix) and 259 challenged, their embeddin
 | `runs/nokv_honest`: honest | without | **accepted**: 4,241 proofs |
 
 In the per-challenge run, all 756 key rows and 756 value rows that both challenged tokens read
-(36 layers × positions 0–20) differ between the two histories; nothing in that protocol compares
+(36 layers × positions 0 to 20) differ between the two histories; nothing in that protocol compares
 them. The KV commitment is what makes the history one object: a lie in it is then a false element
 at a fixed place, found at the sampling rate.
 
@@ -171,10 +171,10 @@ and a challenged token's attention opens the cached positions' key/value rows fr
 | Plain prefill | 552.7 ms | 126.9 ms (the earlier 20,000-token request: 738.6 ms) |
 | Prefill + round-one commitment, end to end | 555.6 ms (+0.5%) | 128.0 ms (+0.9%); earlier request 742.4 ms (+0.5%) |
 | Round-one data / keyed BLAKE3 alone | 2.44 GB / 1.54 ms (1.58 TB/s) | 305 MB / 0.33 ms (0.92 TB/s); earlier request 3.1 GB / 2.12 ms |
-| Sampled elements per challenged token (`phi` 0.1%, work) | 1,722–2,087 | 4,363–4,520 |
-| Round two per challenged token: data / BLAKE3 chunks | 263–408 MB / 259–402k | 1.0 GB / 987k–1.0M |
-| FA2 replay per challenged token (CPU emulator) | 28–43 s | 111–127 s |
-| R2 hashing per challenged token (CPU) | 0.7–0.9 s | 1.7–2.3 s |
+| Sampled elements per challenged token (`phi` 0.1%, work) | 1,722 to 2,087 | 4,363 to 4,520 |
+| Round two per challenged token: data / BLAKE3 chunks | 263 to 408 MB / 259 to 402k | 1.0 GB / 987k to 1.0M |
+| FA2 replay per challenged token (CPU emulator) | 28 to 43 s | 111 to 127 s |
+| R2 hashing per challenged token (CPU) | 0.7 to 0.9 s | 1.7 to 2.3 s |
 | Prove / verify, placeholder on the CPU | 35 s / 7.3 s (1,001 FA2 rows recomputed) | 218 s / 13.8 s (2,103 of 2,304 rows recomputed) |
 | Prover's disk after a challenge | 2.47 GB, of which 2.44 GB is the rerun's KV cache | 6.4 GB, of which 6.3 GB is the rerun's KV cache |
 
@@ -201,11 +201,11 @@ the embedding commits it as one more weight tensor, `lm_head.w`, which the LM he
   FlashAttention rows at 500 and 16,000 tokens (cuBLAS nvjet GEMMs, no split-K). A control with 5
   flipped bits is caught exactly where expected.
 - **Real proofs, verified**: 8 runs at 500, 4,000 and 16,000 tokens (bound 1%, 0.1% and 0.01% at 90%
-  confidence, 0.1% at 70%), 2 challenged tokens each. At 0.1% and 90%: 2.0–2.6 core-hours per
-  challenged token (0.035–0.046 hours of a 56-core Xeon Platinum 8480CL), 0.015–0.017 CPU-s per BLAKE3
+  confidence, 0.1% at 70%), 2 challenged tokens each. At 0.1% and 90%: 2.0 to 2.6 core-hours per
+  challenged token (0.035 to 0.046 hours of a 56-core Xeon Platinum 8480CL), 0.015 to 0.017 CPU-s per BLAKE3
   compression.
 - **The cost model, fitted on Qwen3-4B alone**, predicted each run's compressions before proving
-  within 0.6–3.0% (9% at 1%). Details, the measured CPU costs of both models and the figures:
+  within 0.6 to 3.0% (9% at 1%). Details, the measured CPU costs of both models and the figures:
   [`research/proving_cost/`](../research/proving_cost/README.md).
 - **Memory**: the weights take 65.5 GB of the H100's 80; the serving step ran at 16,000 tokens, when it
   still kept every layer's key and value rows on the GPU until a hash at the end. It now hashes them

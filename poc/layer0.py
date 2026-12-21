@@ -22,7 +22,7 @@ their statements; its root is the prover's, and binds the elements' values to on
 """
 import numpy as np
 
-from .bf16 import F32, bf16_to_f32, f32_to_bf16
+from .bf16 import bf16_to_f32, f32_to_bf16
 from .slices import rmsnorm, rope
 
 

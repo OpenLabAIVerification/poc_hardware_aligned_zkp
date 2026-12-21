@@ -1,6 +1,4 @@
 """Readable summaries of a generated batch's run (poc/decode_protocol.py), for decode.ipynb."""
-import json
-import os
 
 from . import decode_protocol as DP
 from .protocol import PINNED, current_benchmark
@@ -16,7 +14,7 @@ def _where(c):
 
 
 def round1(run):
-    r, cfg = DP.load(run, "round1.json"), DP.load(run, "config.json")
+    r = DP.load(run, "round1.json")
     lens, new = r["shape"]["lens"], r["shape"]["new"]
     print(f"batch            {len(lens)} prompts of {', '.join(map(str, lens))} tokens, left-padded to {max(lens)}; "
           f"{new} new tokens each (greedy, no end-of-sequence stop); {r['gpu']}")

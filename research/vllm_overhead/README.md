@@ -54,9 +54,9 @@ Round one's estimated share of a whole batch:
 
 | Model | GPUs | Share |
 |---|---|---|
-| Qwen3-4B | 1 | 0.4–0.5% |
+| Qwen3-4B | 1 | 0.4 to 0.5% |
 | Qwen3-32B | 1 | 0.1% |
-| Qwen3-32B | 2 | 0.12–0.15% |
+| Qwen3-32B | 2 | 0.12 to 0.15% |
 
 The larger model computes about 8 times as much per position (about 65 against 8 GFLOP) but commits only 1.8 times
 as many bytes.
@@ -80,17 +80,17 @@ fields and each run's setup; `in_engine.py` computes the shares below.
 
 | Share of serving time | Prefill (60 steps, 488,159 tokens) | Decode (2,811 steps, 50,801 tokens) |
 |---|---|---|
-| Records of the tokens computed, GPU | 0.175–0.176% | 0.124–0.127% |
-| Hash over all records each step, GPU | 0.006% | 0.136–0.138% |
-| CPU chain per step | 0.025–0.027% | 0.155–0.200% |
-| **Computed tokens, all of the above** | **0.21%** | **0.42–0.46%** |
-| Records of imported tokens, GPU | 0.221–0.222% (561,152 tokens) | 0.109–0.111% (638,976 tokens) |
+| Records of the tokens computed, GPU | 0.175 to 0.176% | 0.124 to 0.127% |
+| Hash over all records each step, GPU | 0.006% | 0.136 to 0.138% |
+| CPU chain per step | 0.025 to 0.027% | 0.155 to 0.200% |
+| **Computed tokens, all of the above** | **0.21%** | **0.42 to 0.46%** |
+| Records of imported tokens, GPU | 0.221 to 0.222% (561,152 tokens) | 0.109 to 0.111% (638,976 tokens) |
 
 The imported tokens' keys and values arrive from another worker and are committed on arrival; round one here has
 no such tokens. The hash over all records each step is that worker's design: round one has one tree per request,
 finished when the request's forward ends. Prefill's share for the computed tokens, 0.18% on the GPU, lands in the
-estimate's range for Qwen3-32B on one GPU (0.14–0.20% of prefill); decode's records, 0.12–0.13%, are above the
-estimate's 0.06–0.09% of a decode step. The CPU work stays at 0.25 ms per prefill step of 8,192 tokens and 0.07 ms
+estimate's range for Qwen3-32B on one GPU (0.14 to 0.20% of prefill); decode's records, 0.12 to 0.13%, are above the
+estimate's 0.06 to 0.09% of a decode step. The CPU work stays at 0.25 ms per prefill step of 8,192 tokens and 0.07 ms
 per decode step, against about 1 ms per 500-token prefill in the PoC's HuggingFace path.
 
 These are the time spent in the calls over the serving time, not a run without commitment against one with it;
