@@ -60,7 +60,7 @@ sections after this one): every element kind.
   `zk/tests/mask.rs` recovers a SiLU's input from the SiLU table's terminal without masks and
   with masks of 4 keys, finds every input consistent with 5, and rejects masks that do not
   balance. Each AIR has 5 more columns and one more LogUp column for it, and a proof one more
-  AIR: 1.1–1.4% more bytes (one SiLU 10.29 → 10.41 MB, two `gate` rows 11.21 → 11.36 MB, an
+  AIR: 1.1 to 1.4% more bytes (one SiLU 10.29 → 10.41 MB, two `gate` rows 11.21 → 11.36 MB, an
   RMSNorm row 10.97 → 11.12 MB). The other sizes and times in these documents were measured
   before.
 - **Batches:** one statement covers up to 32 `gate` or `up` elements, 8 `down`, 64 `silu`, `mul` or
@@ -107,7 +107,7 @@ sections after this one): every element kind.
 - **A hang, fixed:** Plonky3 0.8.0's hiding PCS holds a spin lock on its RNG across parallel work
   (`HidingFriPcs::get_quotient_ldes`) while the prover computes the AIRs' quotients in parallel;
   rarely a proof deadlocked on it (once in about 290 proofs; 7 of 271 attempts in the honest 500-token
-  prove phase, 18–19 Nov), its threads spinning. Tests that prove in parallel threads hit it far more
+  prove phase, 18 to 19 Nov), its threads spinning. Tests that prove in parallel threads hit it far more
   often (2 of 4 runs of `cargo test --release --test poc` hung, with or without the terminals' masks
   above). `zk/vendor/p3-fri` is p3-fri 0.8.0 with Plonky3 0.9.0-rc.2's fix: it locks only to seed a
   local RNG (`zk/vendor/p3-fri/VENDORED.txt`, `[patch.crates-io]` in `zk/Cargo.toml`). Three runs of
@@ -135,19 +135,19 @@ one batch at a time on 4 cores (AMD Ryzen AI MAX+ 395, 11 GB):
 
 | | Batches | Elements | Prove / batch (median, range) | Verify / batch | Proof |
 |---|---|---|---|---|---|
-| `rms` | 20 | 20 | 2.5 s (2.4–2.6) | 0.19 s | 11.0 MB |
-| `gate` | 72 | 476 | 2.8 s (1.9–4.4) | 0.19 s | 11.2 MB |
-| `up` | 72 | 449 | 2.8 s (2.1–3.7) | 0.19 s | 11.2 MB |
-| `down` | 85 | 432 | 5.5 s (2.6–6.4) | 0.19 s | 11.2 MB |
-| `silu` | 38 | 50 | 1.2 s (1.2–1.3) | 0.19 s | 10.3 MB |
-| `mul` | 35 | 50 | 1.9 s (1.9–2.0) | 0.19 s | 10.6 MB |
-| `res` | 26 | 29 | 1.9 s (1.9–2.0) | 0.19 s | 10.6 MB |
+| `rms` | 20 | 20 | 2.5 s (2.4 to 2.6) | 0.19 s | 11.0 MB |
+| `gate` | 72 | 476 | 2.8 s (1.9 to 4.4) | 0.19 s | 11.2 MB |
+| `up` | 72 | 449 | 2.8 s (2.1 to 3.7) | 0.19 s | 11.2 MB |
+| `down` | 85 | 432 | 5.5 s (2.6 to 6.4) | 0.19 s | 11.2 MB |
+| `silu` | 38 | 50 | 1.2 s (1.2 to 1.3) | 0.19 s | 10.3 MB |
+| `mul` | 35 | 50 | 1.9 s (1.9 to 2.0) | 0.19 s | 10.6 MB |
+| `res` | 26 | 29 | 1.9 s (1.9 to 2.0) | 0.19 s | 10.6 MB |
 
 Proving all of them took 18 minutes, at 4.5 GB peak memory. At the caps (synthetic data, one run each
 of `cargo test --release --test poc bench -- --ignored` with `POC_OP` and `POC_N`): 32 `gate`
 elements 6.1 s at 4.5 GB peak memory, 8 `down` 6.1 s at 4.5 GB, 64 `silu` 1.8 s at 1.5 GB, 64
 `mul` 2.4 s at 1.9 GB, 64 `res` 2.1 s at 1.6 GB, an RMSNorm row 2.5 s at 1.8 GB; each verifies in
-0.17–0.23 s. A proof is about 11 MB whatever its batch: opening the BLAKE3 rows (9,168 columns)
+0.17 to 0.23 s. A proof is about 11 MB whatever its batch: opening the BLAKE3 rows (9,168 columns)
 at 114 FRI queries dominates it. FRI has blowup 4, 114 queries and 16 bits of grinding: 128 bits
 proven security for every operation at its cap.
 
@@ -209,7 +209,7 @@ batch, one at a time on 12 cores (Intel Xeon Platinum 8480CL):
 | `k` | 3 | 2.2 s | 0.25 s | 11.2 MB |
 | `v` | 3 | 2.3 s | 0.25 s | 11.2 MB |
 | `o` | 13 | 4.0 s | 0.25 s | 11.2 MB |
-| `qnorm`, `knorm` | 2 each | 2.0–2.1 s | 0.25 s | 11.0 MB |
+| `qnorm`, `knorm` | 2 each | 2.0 to 2.1 s | 0.25 s | 11.0 MB |
 | `res1` | 2 | 2.0 s | 0.25 s | 10.6 MB |
 | `score` | 2 | 2.1 s | 0.25 s | 11.2 MB |
 
@@ -351,7 +351,7 @@ proof at a time on the 4 cores above, in a session where 32 `gate` elements took
 above, on the same machine at another time): the embedding lookup 0.7 s at 0.4 GB peak memory,
 19.1 MB (two AIRs of BLAKE3 rows: the openings' 153 compressions and the lookup's 113); the final
 norm 2.6 s at 1.8 GB, 11.0 MB; 28 LM-head rows 10.5 s at 4.5 GB, 11.2 MB (3,699 compressions); 64
-residual adds of the last layer 2.2 s at 1.6 GB, 10.6 MB; each verifies in 0.19–0.25 s. 128 bits
+residual adds of the last layer 2.2 s at 1.6 GB, 10.6 MB; each verifies in 0.19 to 0.25 s. 128 bits
 proven security hold for each at its cap, alone and in bundles (`security` in `zk/tests/poc.rs` and
 `zk/tests/bundle.rs`), and for the four elements that read the key and value rows with them in R2.
 

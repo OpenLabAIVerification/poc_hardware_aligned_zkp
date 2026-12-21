@@ -11,7 +11,7 @@ a relation (`poc/slices.py`). For one challenged token at context m (keys 0..m-1
 | Kind | Elements | Reads | Writes | Work* |
 |---|---|---|---|---|
 | `rms` | 2 | previous residual row, weight | normalized row (2,560 BF16) | 10,240 |
-| `gemm` q, k, v, o, gate, up, down | 30,720 | activation row, one weight row | one BF16 value | 2,560 – 9,728 |
+| `gemm` q, k, v, o, gate, up, down | 30,720 | activation row, one weight row | one BF16 value | 2,560 to 9,728 |
 | `qk_norm` | 40 | one head's 128 values, weight | 128 BF16 | 512 |
 | `rope` | 5,120 | one head row (cos/sin are public) | one BF16 value | 3 |
 | `fa2_score` | 32·m | query head row, one key row | one FP32 score | 128 |
@@ -59,11 +59,11 @@ costs (the rerun, the round-two commitment) pull toward dense. Examples with com
 
 | Lie | q | s, sparse | Better |
 |---|---|---|---|
-| Hidden prompt in every request (embedding replaced or residual swapped) | P/M | 0.35–0.44 | sparse: q is the bottleneck, and sparse checks about 1,000× more columns |
-| Hidden prompt in a few targeted requests | tiny | 0.35–0.44 | neither at random; only checks aimed at those requests |
+| Hidden prompt in every request (embedding replaced or residual swapped) | P/M | 0.35 to 0.44 | sparse: q is the bottleneck, and sparse checks about 1,000× more columns |
+| Hidden prompt in a few targeted requests | tiny | 0.35 to 0.44 | neither at random; only checks aimed at those requests |
 | One wrong BF16 output in every token | ≈ 1 | 1.7·10⁻⁴ | dense per column, but 30,000 sparse columns already give N·s ≈ 5 |
 | Skipped compute | large | ≈ 1 | sparse, by far |
-| A history chosen per challenged token (no KV commitment) | — | 0, sparse or dense | only proving the whole request |
+| A history chosen per challenged token (no KV commitment) | n/a | 0, sparse or dense | only proving the whole request |
 
 Without the KV commitment, even a dense proof of a challenged token's whole column finds nothing in
 the last case (the per-challenge demo in [Results](results.md#prefill-runs-h100-sxm-november)): every challenged column is honest arithmetic over the
