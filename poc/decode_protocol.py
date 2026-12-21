@@ -240,7 +240,8 @@ def commit2(run):
     """CPU.  Rebuild each challenged sequence's R1 (must reproduce its round-one root), FlashAttention's interiors
     with the emulator (outputs must be the GPU's), commit R2 per column."""
     from .emu import Emulator
-    cfg, key = load(run, "config.json"), _key(run)
+    cfg = load(run, "config.json")
+    _key(run)
     r1pub, cols = load(run, "round1.json"), _columns(run)
     rows_all = pickle.load(open(os.path.join(run, "private", "rows.pkl"), "rb"))
     rope = np.load(os.path.join(run, "public", "rope.npz"))

@@ -38,7 +38,7 @@ from . import decode as DC
 from . import r1 as R1
 from . import slices as S
 from .bf16 import F32
-from .slices import F4, SOFT, U2, U4
+from .slices import F4, SOFT, U4
 
 W = DC.TILE_SPLIT                      # keys per tile of the split-KV kernel
 PER = W // S.BLOCK                     # 16-key blocks per tile
@@ -277,7 +277,7 @@ class Column(S.Token):
 
     # ---------------- sampling families: (spec prefix, count, work, output bits) ----------------
     def families(self):
-        d, m = self.d, self.m
+        d = self.d
         D = d.head_dim
         fam = []
         for f in super().families():

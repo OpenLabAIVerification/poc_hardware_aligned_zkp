@@ -7,7 +7,6 @@ import re
 from . import b3commit as BC
 from . import protocol as P
 from . import r1 as R1
-from . import slices as S
 
 
 def _fmt_bytes(n):

@@ -15,7 +15,6 @@ run_dir/public is what the verifier sees; run_dir/private is the prover's.
 """
 import dataclasses
 import json
-import math
 import os
 import pickle
 import secrets

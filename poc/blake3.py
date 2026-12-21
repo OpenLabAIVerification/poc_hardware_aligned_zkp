@@ -252,7 +252,7 @@ def opening_root(key, chunk, index, n_chunks, path, msg_len=None):
     padded = bytes(chunk) + bytes(CHUNK - clen)
     if _nb is not None and FAST:
         has = np.array([sib is not None for sib in path], np.bool_)
-        if any(h != ((((index >> L) ^ 1) < sizes[L])) for L, h in enumerate(has)):
+        if any(h != (((index >> L) ^ 1) < sizes[L]) for L, h in enumerate(has)):
             return None
         sib = np.zeros((len(path), 8), np.uint32)
         for L, x in enumerate(path):
