@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software or protocol in your research, please cite it as below."
+title: "Sampled replay of GPU inference, with zero-knowledge proofs of its elements"
+abstract: >-
+  A proof-of-concept protocol and Plonky3 STARK prover for verifying NVIDIA H100
+  transformer inference bit for bit by sampling. The prover commits to weights and
+  per-token hidden states and key/value rows on the GPU with keyed BLAKE3, the
+  verifier samples token positions and individual operations, and each sampled
+  operation is proven in zero knowledge against hardware-aligned floating-point
+  emulation. Developed jointly by Lucid Computing and SASH.
+type: software
+authors:
+  - family-names: "Cankaya"
+    given-names: "Naci"
+  - family-names: "Berrang"
+    given-names: "Pascal"
+repository-code: "https://github.com/OpenLabAIVerification/poc_hardware_aligned_zkp"
+url: "https://openlabaiverification.github.io/poc_hardware_aligned_zkp/"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-21"
+keywords:
+  - ai-verification
+  - verifiable-inference
+  - verifiable-computation
+  - zero-knowledge-proofs
+  - stark
+  - floating-point-arithmetic
+  - hardware-security
+  - cryptography
+references:
+  - type: article
+    title: "Hardware-aligned floating-point rounding error prediction for GPU inference"
+    authors:
+      - family-names: "Cankaya"
+        given-names: "Naci"
+    identifiers:
+      - type: other
+        value: "arXiv:2606.00279"
+    url: "https://arxiv.org/abs/2606.00279"
+    year: 2026
