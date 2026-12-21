@@ -30,7 +30,7 @@ keywords:
   - cryptography
 references:
   - type: article
-    title: "Hardware-aligned floating-point rounding error prediction for GPU inference"
+    title: "Bit-Exact AI Inference Verification Without Performance Tradeoffs"
     authors:
       - family-names: "Cankaya"
         given-names: "Naci"

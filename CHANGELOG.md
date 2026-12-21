@@ -15,6 +15,8 @@ All notable changes to this repository are documented in this file. The format f
 
 - Guarded `os.sched_getaffinity` in `poc/blake3.py` so CPU tests and tools run on macOS and other non-Linux platforms.
 - Restored the displaced last row of the round-one request table in `docs/results.md`.
+- Corrected the title of the arXiv paper cited in `CITATION.cff`.
+- Dependabot no longer proposes updates to the versions pinned in `requirements.txt`, which bit-exact replay depends on.
 
 ## [0.1.0] - 2026-12-21
 

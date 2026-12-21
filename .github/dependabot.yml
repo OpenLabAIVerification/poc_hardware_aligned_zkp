@@ -15,6 +15,17 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # requirements.txt pins the versions every bit-exact result was produced with: torch and transformers
+    # decide which GPU kernels run, and CI runs no GPU code. Change these pins by hand, with a new H100 run.
+    ignore:
+      - dependency-name: torch
+      - dependency-name: transformers
+      - dependency-name: huggingface-hub
+      - dependency-name: huggingface_hub
+      - dependency-name: numpy
+      - dependency-name: numba
+      - dependency-name: safetensors
+      - dependency-name: pytest
     groups:
       python:
         patterns: ["*"]
