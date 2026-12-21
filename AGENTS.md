@@ -8,18 +8,18 @@ A proof-of-concept protocol and Plonky3 STARK prover that verifies NVIDIA H100 t
 
 ## Sources of truth
 
-- Code (`poc/slices.py`, `poc/protocol.py`, `poc/decode_protocol.py`, `zk/src/`) and measured run artefacts (`runs/*/public/`, `research/`) win over prose.
-- `docs/` and `research/*/README.md` are the canonical documentation sources. Never hand-edit generated files under `website/src/content/docs/`; edit the Markdown sources and run `make docs`.
-- If code and documentation disagree, update both in the same pull request.
+Code (`poc/slices.py`, `poc/protocol.py`, `poc/decode_protocol.py`, `zk/src/`) and measured run artefacts (`runs/*/public/`, `research/`) win over prose.
+
+`docs/` and `research/*/README.md` are the canonical documentation sources. Never hand-edit generated files under `website/src/content/docs/`; edit the Markdown sources and run `make docs`. When code and documentation disagree, update both in the same pull request.
 
 ## Hard rules
 
-1. **No secrets, personal paths, or internal hosts** in tracked files, configs, logs, or fixtures. Machine settings belong in environment variables or the gitignored `local.env` (see `poc/config.py`).
-2. **No prover secrets, model weights, hardware tables, or proof archives in git.** Only public run outputs (`runs/*/public/`), public weight roots (`runs/weights_*/root.json`), and small checksums belong in the repository.
-3. **Every published number carries its unit, hardware, conditions, and source script or run directory.** Compute derived numbers in code; never invent or round away unfavourable measurements.
-4. **Claims follow the mechanism.** Use "verified", "committed", "bound", "sampled", "measured", and "replayed". Never use "provably safe", "unhackable", "trustless", or marketing superlatives.
-5. **Never weaken a circuit constraint, soundness parameter, or test to make a check pass.** Record failures and limits plainly.
-6. **Preserve third-party provenance.** Do not modify `emulator/` without updating `emulator/VENDORED.txt`, or `zk/vendor/p3-fri/` without updating `zk/vendor/p3-fri/VENDORED.txt` and `THIRD_PARTY_NOTICES.md`.
+1. Keep secrets, personal paths, and internal hosts out of tracked files, configs, logs, and fixtures. Machine settings belong in environment variables or the gitignored `local.env` (see `poc/config.py`).
+2. Keep prover secrets, model weights, hardware tables, and proof archives out of git. Only public run outputs (`runs/*/public/`), public weight roots (`runs/weights_*/root.json`), and small checksums belong in the repository.
+3. Attach unit, hardware, conditions, and source script or run directory to every published number. Compute derived numbers in code; never invent or round away unfavourable measurements.
+4. Match claims to the mechanism. Use "verified", "committed", "bound", "sampled", "measured", and "replayed". Never use "provably safe", "unhackable", "trustless", or marketing superlatives.
+5. Never weaken a circuit constraint, soundness parameter, or test to make a check pass. Record failures and limits plainly.
+6. Preserve third-party provenance. Do not modify `emulator/` without updating `emulator/VENDORED.txt`, or `zk/vendor/p3-fri/` without updating `zk/vendor/p3-fri/VENDORED.txt` and `THIRD_PARTY_NOTICES.md`.
 
 ## Commands
 
