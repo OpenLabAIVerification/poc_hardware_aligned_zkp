@@ -291,7 +291,8 @@ else:
     # numba starts one thread per core of the machine; a Slurm job may use only a few of them, and the
     # many small parallel calls (8-chunk blocks) then cost milliseconds each.  Use the allowed CPUs.
     import os as _os
-    _nb.set_num_threads(max(1, min(_nb.config.NUMBA_NUM_THREADS, len(_os.sched_getaffinity(0)))))
+    _avail_cpus = len(_os.sched_getaffinity(0)) if hasattr(_os, "sched_getaffinity") else (_os.cpu_count() or 1)
+    _nb.set_num_threads(max(1, min(_nb.config.NUMBA_NUM_THREADS, _avail_cpus)))
 
 
 # Work below this many chunks (or parents, or the rows' chunks of hash_many) runs on the calling thread: a parallel

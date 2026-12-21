@@ -25,7 +25,7 @@ prompts, decode on passages of `data/moby_dick.txt` of 520 to 3,600 tokens per p
 | Generate: 4 prompts (7,900 tokens), 24 new tokens each | 1.34 s | 1.35 s (+0.48%) | 1.2 GB | 2.4 ms |
 | Generate: 4 prompts, 256 new tokens each | 11.01 s | 11.07 s (+0.48%) | 1.4 GB | 15.9 ms |
 | Generate: 64 prompts (126,500 tokens), 24 new tokens each | 9.30 s | 9.31 s (+0.13%) | 19.5 GB | 15.6 ms |
-| Generate: 64 prompts, 256 new tokens each |
+| Generate: 64 prompts, 256 new tokens each | 37.56 s | 37.65 s (+0.24%) | 21.8 GB | 22.2 ms |
 
 The generate rows include the prompts' prefill. **Decode steps alone**
 (`research/decode/decode_only_timing.py`): each batch generated with all its new tokens and with 2,
@@ -43,7 +43,7 @@ positions' rows.
 
 The 4-sequence rows ran on a second H100 NVL of the same node. The 22 steps of 64 sequences gave
 +20, +21 and +28 ms in three runs on two GPUs; the table has the run on the GPU of the other
-64-sequence row. Their added time per step is higher than over 254 steps; why was not examined. 37.56 s | 37.65 s (+0.24%) | 21.8 GB | 22.2 ms |
+64-sequence row. Their added time per step is higher than over 254 steps; why was not examined.
 
 Beyond its kernels, round one costs CPU time per request and per launch, about 1 ms at 500 tokens,
 which is why short requests show the largest share. Serving engines prefill a long request in chunks
