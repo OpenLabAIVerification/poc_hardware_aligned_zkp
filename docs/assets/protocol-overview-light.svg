@@ -15,8 +15,8 @@
       .mono { font: 600 11.5px/1.35 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #0b1220; }
       .chip { fill: #eef2f7; stroke: #cbd5e1; stroke-width: 1; rx: 4; }
       .chip-blue { fill: #e0e8ff; stroke: #9bb1ff; stroke-width: 1; rx: 4; }
-      .chip-text { font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #1e293b; }
-      .chip-text-blue { font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #142dc4; }
+      .chip-text { font: 600 10.5px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #1e293b; }
+      .chip-text-blue { font: 600 10.5px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #142dc4; }
       .edge { stroke: #64748b; stroke-width: 1.5; fill: none; }
       .edge-blue { stroke: #1b3bff; stroke-width: 1.6; fill: none; }
       .edge-green { stroke: #137a52; stroke-width: 1.6; fill: none; }
@@ -72,7 +72,7 @@
   <text class="body" x="538" y="129">R1 tree on CPU (must match).</text>
   <text class="body" x="538" y="146">Emulate FA2 interiors per token.</text>
   <rect class="chip" x="538" y="162" width="240" height="24"/>
-  <text class="chip-text" x="548" y="178">R2 per challenged token (5,186 tensors)</text>
+  <text class="chip-text" x="548" y="178">R2 per token (5,186 tensors)</text>
 
   <!-- Step 5: STARK Proving -->
   <rect class="panel-accent" x="824" y="50" width="268" height="152"/>
@@ -82,7 +82,7 @@
   <text class="body" x="838" y="129">spot checks, and R1 = T token</text>
   <text class="body" x="838" y="146">binding. Masked LogUp terminals.</text>
   <rect class="chip-blue" x="838" y="162" width="240" height="24"/>
-  <text class="chip-text-blue" x="848" y="178">128-bit FRI · openings in BLAKE3 AIR</text>
+  <text class="chip-text-blue" x="848" y="178">128-bit FRI · BLAKE3 openings</text>
 
   <!-- Step 1b: Client check of T -->
   <rect class="panel" x="28" y="266" width="266" height="122"/>
@@ -121,7 +121,7 @@
   <!-- R1 -> Challenge 1 -->
   <path class="edge-blue" d="M 390 202 L 390 264" marker-end="url(#arr-blue)"/>
   <!-- T -> Client check -->
-  <path class="edge-dash" d="M 310 202 L 310 236 L 160 236 L 160 264" marker-end="url(#arr)"/>
+  <path class="edge-dash" d="M 310 202 L 310 248 L 220 248 L 220 264" marker-end="url(#arr)"/>
   <!-- Challenge 1 -> Replay -->
   <path class="edge-green" d="M 548 310 L 564 310 L 564 204" marker-end="url(#arr-green)"/>
   <!-- R2 -> Challenge 2 -->

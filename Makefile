@@ -4,7 +4,7 @@
 check: check-py check-rust
 
 check-py:
-	uv run --locked ruff check poc tests
+	uv run --locked ruff check poc tests scripts/sync_docs.py
 	uv run --locked mypy
 	uv run --locked pytest
 
