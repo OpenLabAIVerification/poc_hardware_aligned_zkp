@@ -274,7 +274,10 @@ main:has(.hw-landing) .content-panel:nth-child(2) {
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
 }
 
 .hw-btn-primary {
