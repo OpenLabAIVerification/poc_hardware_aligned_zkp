@@ -1,7 +1,7 @@
 # Versions every result in this repository was produced with (Python 3.12.15, CUDA 13.0 runtime,
 # NVIDIA H100 80GB HBM3).  Bit-exact replay depends on the GPU kernels that run, so keep these.
-torch==2.13.0          # cu130 build
-transformers==5.12.1
+torch==2.16.0          # cu130 build
+transformers==5.27.1
 numpy==2.3.5
 numba==0.65.1
 safetensors==0.8.0
